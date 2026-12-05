@@ -15,6 +15,7 @@ from distributed import Client, wait
 from distributed.system import MEMORY_LIMIT
 from distributed.utils_test import cleanup, loop, loop_in_thread, popen  # noqa: F401
 
+from dask_cuda.cuda_worker import CUDAWorker
 from dask_cuda.plugins import RMMSetup
 from dask_cuda.utils import (
     get_cluster_configuration,
@@ -738,3 +739,36 @@ def test_rmm_setup_memory_pool_validation():
     )
     assert plugin.initial_pool_size is None
     assert plugin.maximum_pool_size == "2 GB"
+
+
+@pytest.mark.parametrize(
+    "visible_devices,expected_indices",
+    [
+        ("0,1", [0, 1]),
+        ("0,3,7,8", [0, 3, 7, 8]),
+    ],
+)
+def test_cuda_worker_nvml_device_index(visible_devices, expected_indices):
+    plugin_device_indices = []
+    data_device_indices = []
+
+    def fake_worker_plugins(**kwargs):
+        plugin_device_indices.append(kwargs["device_index"])
+        return []
+
+    def fake_data(device_index):
+        data_device_indices.append(device_index)
+        return dict
+
+    with (
+        patch.dict(os.environ, {"CUDA_VISIBLE_DEVICES": visible_devices}),
+        patch("dask_cuda.cuda_worker.initialize"),
+        patch("dask_cuda.cuda_worker.Nanny") as mock_nanny,
+        patch("dask_cuda.cuda_worker.worker_plugins", side_effect=fake_worker_plugins),
+        patch("dask_cuda.cuda_worker.worker_data_function", return_value=fake_data),
+    ):
+        CUDAWorker("tcp://127.0.0.1:8786")
+
+    assert mock_nanny.call_count == len(expected_indices)
+    assert plugin_device_indices == expected_indices
+    assert data_device_indices == expected_indices
