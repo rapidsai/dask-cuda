@@ -108,6 +108,28 @@ def test_cpu_affinity():
         assert os.sched_getaffinity(0) == set(affinity)
 
 
+@pytest.mark.parametrize(
+    "device_index",
+    [0, "GPU-12345678-1234-1234-1234-1234567890ab", None],
+)
+def test_cpu_affinity_fallback_warning(device_index):
+    with (
+        patch(
+            "dask_cuda.utils.get_gpu_handle",
+            side_effect=pynvml.NVMLError(pynvml.NVML_ERROR_NOT_FOUND),
+        ),
+        patch("dask_cuda.utils.get_cpu_count", return_value=4),
+        pytest.warns(
+            UserWarning,
+            match=(
+                f"Cannot get CPU affinity for device with index {device_index}, "
+                "setting default affinity"
+            ),
+        ),
+    ):
+        assert get_cpu_affinity(device_index) == [0, 1, 2, 3]
+
+
 def test_cpu_affinity_and_cuda_visible_devices():
     affinity = dict()
     for i in range(get_n_gpus()):
