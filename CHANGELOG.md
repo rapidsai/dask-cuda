@@ -1,3 +1,23 @@
+# dask-cuda 26.12.00 (9 Dec 2026)
+
+### 🛠️ Improvements
+* docs-build: switch to RTX Pro 6000 by @jameslamb in https://github.com/rapidsai/dask-cuda/pull/1684
+* RM unused version-map parameter from GHA workflows by @josephine-wolf-oberholtzer in https://github.com/rapidsai/dask-cuda/pull/1686
+* Use new `verify-dependencies` hook from pre-commit-hooks by @KyleFromNVIDIA in https://github.com/rapidsai/dask-cuda/pull/1688
+* RAPIDS to nvidia docs migration by @TomAugspurger in https://github.com/rapidsai/dask-cuda/pull/1687
+* Respect CUDF_SPILL env var when --enable-cudf-spill is not set by @parthsanan in https://github.com/rapidsai/dask-cuda/pull/1692
+* Drop Python 3.11 support by @jameslamb in https://github.com/rapidsai/dask-cuda/pull/1695
+* Raise cuda-core minimum to 1.0 by @vyasr in https://github.com/rapidsai/dask-cuda/pull/1693
+* Use new `constraints` type from DFG by @KyleFromNVIDIA in https://github.com/rapidsai/dask-cuda/pull/1698
+* Remove CI telemetry setup and reporting by @msarahan in https://github.com/rapidsai/dask-cuda/pull/1697
+* Remove `constraints` argument from `rapids-generate-pip-constraints` by @KyleFromNVIDIA in https://github.com/rapidsai/dask-cuda/pull/1699
+* Build and test with CUDA 13.4.3 by @jameslamb in https://github.com/rapidsai/dask-cuda/pull/1700
+* ci: Revert matrix_type overrides in for CUDA 13.4 by @jameslamb in https://github.com/rapidsai/dask-cuda/pull/1701
+* Seed pre-commit cache from main builds by @bdice in https://github.com/rapidsai/dask-cuda/pull/1691
+
+
+**Full Changelog**: https://github.com/rapidsai/dask-cuda/compare/v26.12.00a...release/26.12
+
 # dask-cuda 26.10.00 (7 Oct 2026)
 
 ### 🐛 Bug Fixes
