@@ -231,7 +231,7 @@ class CUDAWorker(Server):
                 security=security,
                 env={"CUDA_VISIBLE_DEVICES": cuda_visible_devices(i)},
                 plugins=worker_plugins(
-                    device_index=nvml_device_index(i, cuda_visible_devices(i)),
+                    device_index=nvml_device_index(0, cuda_visible_devices(i)),
                     rmm_initial_pool_size=rmm_pool_size,
                     rmm_maximum_pool_size=rmm_maximum_pool_size,
                     rmm_managed_memory=rmm_managed_memory,
@@ -254,7 +254,7 @@ class CUDAWorker(Server):
                         enable_rdmacm=enable_rdmacm,
                     )
                 },
-                data=data(nvml_device_index(i, cuda_visible_devices(i))),
+                data=data(nvml_device_index(0, cuda_visible_devices(i))),
                 worker_class=worker_class,
                 **kwargs,
             )
