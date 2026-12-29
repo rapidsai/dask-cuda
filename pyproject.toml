@@ -150,6 +150,9 @@ filterwarnings = [
     # temporary: emitted by numba-cuda-mlir at import time with NumPy>=2.5,
     # remove once fixed upstream in numba-cuda-mlir
     "ignore:The 'generic' unit for NumPy timedelta is deprecated:DeprecationWarning",
+    # Remove once cupy no longer imports the deprecated `numpy.typing.NBitBase`
+    # https://github.com/cupy/cupy/issues/10641
+    "ignore:`NBitBase` is deprecated:DeprecationWarning:cupy",
 ]
 
 [tool.rapids-build-backend]
